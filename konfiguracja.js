@@ -1,8 +1,5 @@
 window.ofertaJDG = {
-  // Uzupełnij, gdy koszyk i automatyczna dostawa pliku są gotowe.
-  koszyk: "",
-  cenaPLN: null,
-  dostawa: "",
+  // Opcjonalne dane do stopki strony. Puste pola są ukryte.
   sprzedawca: "",
   kontakt: "",
   regulamin: "",

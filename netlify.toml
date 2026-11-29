@@ -1,2 +1,7 @@
 [build]
   publish = "."
+
+[[redirects]]
+  from = "/kup"
+  to = "https://www.naffy.io/szym-sky/samodzielna-ksiegowosc-jdg-c8t"
+  status = 302

@@ -17,7 +17,7 @@
     <nav aria-label="Menu główne">
       <a href="#zawartosc">Zawartość</a><a href="#fragment">Fragment</a><a href="#faq">FAQ</a>
     </nav>
-    <a class="button small outline" href="#oferta">Kup teraz</a>
+    <a class="button small outline" href="kup">Kup teraz</a>
   </header>
   <main id="tresc">
     <section class="hero wrap" aria-labelledby="tytul">
@@ -25,7 +25,7 @@
         <p class="eyebrow">Praktyczny przewodnik · wydanie 2026</p>
         <h1 id="tytul">Uporządkuj księgowość <em>swojej JDG.</em></h1>
         <p class="lead">Prowadzisz małą firmę usługową? Zbierz faktury, ustaw przypomnienia i ułóż własną rutynę zamykania miesiąca. Poradnik przeprowadzi Cię od pierwszej konfiguracji do próbnego rozliczenia.</p>
-        <div class="actions"><a class="button primary" href="#oferta">Kup teraz</a><a class="button outline" href="#fragment">Zobacz fragment</a></div>
+        <div class="actions"><a class="button primary" href="kup">Kup teraz</a><a class="button outline" href="#fragment">Zobacz fragment</a></div>
         <p class="meta">PDF <span></span> 13 stron <span></span> Plan pierwszych 30 dni</p>
       </div>
       <figure class="hero-art">
@@ -85,10 +85,9 @@
         <div>
           <p class="eyebrow">E-book PDF · 13 stron</p><h2 id="oferta-tytul">Samodzielna<br>księgowość JDG</h2>
           <p>Przewodnik, checklisty i wzory w jednym pliku PDF. W środku plan 30 dni i przykładowe zamknięcie miesiąca.</p>
-          <p class="price" id="cena">Cena do uzupełnienia (PLN)</p>
-          <button class="button cream" type="button" id="kup">Kup teraz</button>
-          <p class="purchase-note" id="dostawa">Podgląd oferty. Sprzedaż jeszcze się nie rozpoczęła.</p>
-          <noscript><p class="purchase-note">Włącz JavaScript, aby sprawdzić dostępność zakupu.</p></noscript>
+          <p class="price" id="cena">39,99 zł</p>
+          <a class="button cream" href="kup">Kup teraz</a>
+          <p class="purchase-note">Zakup przez Naffy. Po płatności otrzymasz e-mail z linkiem do e-booka.</p>
         </div>
       </div>
     </section>
@@ -96,7 +95,7 @@
       <div><p class="eyebrow">Przed zakupem</p><h2 id="faq-tytul">Najczęstsze pytania</h2></div>
       <div>
         <details><summary>W jakim formacie jest e-book?</summary><p>To jeden plik PDF zawierający 13 stron. Checklisty, wzory arkuszy i plan 30 dni znajdują się w publikacji.</p></details>
-        <details><summary>Jak otrzymam e-book po zakupie?</summary><p id="faq-dostawa">Sposób otrzymania pliku pojawi się tutaj po uruchomieniu sprzedaży.</p></details>
+        <details><summary>Jak otrzymam e-book po zakupie?</summary><p>Po opłaceniu zamówienia Naffy wyśle Ci wiadomość e-mail z potwierdzeniem i linkiem do pobrania pliku w Portalu klienta.</p></details>
         <details><summary>Czy mogę czytać na telefonie?</summary><p>Tak. Plik otworzysz w przeglądarce lub w czytniku PDF w telefonie, na tablecie i komputerze.</p></details>
         <details><summary>Czy potrzebuję specjalnego programu?</summary><p>Do lektury wystarczy przeglądarka lub standardowy czytnik PDF. Poradnik zawiera też kryteria wyboru programu księgowego.</p></details>
         <details><summary>Czy poradnik jest dla początkujących?</summary><p>Tak. Zaczyna od organizacji dokumentów, podstawowych pojęć i ustawień programu. Dalej pokazuje, jak zbudować miesięczną rutynę.</p></details>
@@ -107,19 +106,12 @@
   <footer class="site-footer">
     <div class="wrap footer-inner">
       <a class="brand" href="#poczatek"><span class="brand-icon" aria-hidden="true">▤</span><span>Samodzielna<br>księgowość JDG</span></a>
-      <details class="footer-details"><summary>Informacje o sprzedaży</summary><ul id="informacje">
-        <li data-field="sprzedawca">Dane sprzedawcy — do uzupełnienia</li><li data-field="kontakt">Kontakt — do uzupełnienia</li><li data-field="regulamin">Regulamin sklepu — do uzupełnienia</li><li data-field="prywatnosc">Polityka prywatności — do uzupełnienia</li><li data-field="konsument">Prawa konsumenta — do uzupełnienia</li>
-      </ul></details>
+      <details class="footer-details" hidden><summary>Informacje o sprzedaży</summary><ul id="informacje"></ul></details>
     </div>
   </footer>
   <dialog id="podglad" aria-labelledby="podglad-tytul">
     <div class="dialog-head"><h2 id="podglad-tytul"></h2><form method="dialog"><button class="button outline small" autofocus>Zamknij</button></form></div>
     <img id="strona-pdf" alt="">
-  </dialog>
-  <dialog id="demo" aria-labelledby="demo-tytul">
-    <h2 id="demo-tytul">Sprzedaż jeszcze się nie rozpoczęła</h2>
-    <p>Oglądasz wersję demonstracyjną oferty. Możesz przeczytać wybrane strony e-booka.</p>
-    <div class="actions"><a class="button primary" href="#fragment">Zobacz fragment</a><form method="dialog"><button class="button outline" autofocus>Zamknij</button></form></div>
   </dialog>
 </body>
 </html>

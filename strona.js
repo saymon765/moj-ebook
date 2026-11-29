@@ -16,19 +16,11 @@ function bezpiecznyAdres(wartosc) {
   }
 }
 
-const koszyk = bezpiecznyAdres(oferta.koszyk);
-const dostawa = typeof oferta.dostawa === "string" ? oferta.dostawa.trim() : "";
-const cenaPoprawna = Number.isFinite(oferta.cenaPLN) && oferta.cenaPLN > 0;
-const informacje = Object.entries(polaInformacji);
-const kompletInformacji = informacje.every(([pole]) => {
-  return typeof oferta[pole] === "string" && oferta[pole].trim();
-});
-const sprzedazAktywna = koszyk && cenaPoprawna && dostawa && kompletInformacji;
-
-for (const [pole, etykieta] of informacje) {
+const listaInformacji = document.querySelector("#informacje");
+for (const [pole, etykieta] of Object.entries(polaInformacji)) {
   const wartosc = typeof oferta[pole] === "string" ? oferta[pole].trim() : "";
   if (!wartosc) continue;
-  const element = document.querySelector(`[data-field="${pole}"]`);
+  const element = document.createElement("li");
   const adres = bezpiecznyAdres(wartosc);
   if (adres) {
     const link = document.createElement("a");
@@ -38,29 +30,9 @@ for (const [pole, etykieta] of informacje) {
   } else {
     element.textContent = `${etykieta} — ${wartosc}`;
   }
+  listaInformacji.append(element);
 }
-
-if (cenaPoprawna) {
-  document.querySelector("#cena").textContent = new Intl.NumberFormat("pl-PL", {
-    style: "currency", currency: "PLN",
-  }).format(oferta.cenaPLN);
-}
-
-const przyciskKup = document.querySelector("#kup");
-const demo = document.querySelector("#demo");
-
-if (sprzedazAktywna) {
-  document.querySelector("#dostawa").textContent = dostawa;
-  document.querySelector("#faq-dostawa").textContent = dostawa;
-  const link = document.createElement("a");
-  link.className = przyciskKup.className;
-  link.href = koszyk;
-  link.textContent = przyciskKup.textContent;
-  przyciskKup.replaceWith(link);
-} else {
-  przyciskKup.addEventListener("click", () => demo.showModal());
-  demo.querySelector("a").addEventListener("click", () => demo.close());
-}
+listaInformacji.parentElement.hidden = listaInformacji.childElementCount === 0;
 
 const podglad = document.querySelector("#podglad");
 const obraz = document.querySelector("#strona-pdf");
@@ -77,14 +49,12 @@ for (const link of document.querySelectorAll("[data-preview]")) {
   });
 }
 
-for (const okno of [podglad, demo]) {
-  okno.addEventListener("click", (event) => {
-    if (event.target !== okno) return;
-    const ramka = okno.getBoundingClientRect();
-    if (event.clientX < ramka.left || event.clientX > ramka.right ||
-        event.clientY < ramka.top || event.clientY > ramka.bottom) okno.close();
-  });
-}
+podglad.addEventListener("click", (event) => {
+  if (event.target !== podglad) return;
+  const ramka = podglad.getBoundingClientRect();
+  if (event.clientX < ramka.left || event.clientX > ramka.right ||
+      event.clientY < ramka.top || event.clientY > ramka.bottom) podglad.close();
+});
 
 if ("IntersectionObserver" in window && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
   const obserwator = new IntersectionObserver((wpisy) => {
